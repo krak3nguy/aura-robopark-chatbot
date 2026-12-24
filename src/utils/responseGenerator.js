@@ -1,3 +1,4 @@
+
 import { knowledgeBase } from '../data/knowledgeBase';
 
 export const generateResponse = (intent) => {
@@ -58,6 +59,20 @@ Online bookings get a 10% discount!`;
 6. Robotic Assembly Line 🏭
 
 Which one would you like to know more about?`;
+
+        case 'facilities':
+            return `Here are the facilities available at RoboPark:
+
+${knowledgeBase.facilities.map((facility, index) => `${index + 1}. ${facility}`).join('\n')}
+
+Is there anything specific you'd like to know?`;
+
+        case 'safety':
+            return `Here are some important visitor safety guidelines:
+
+${knowledgeBase.safety.map((rule, index) => `${index + 1}. ${rule}`).join('\n')}
+
+Please follow these guidelines during your visit!`;
 
         case 'attraction_humanoid':
             return getAttractionDetails('humanoid');
